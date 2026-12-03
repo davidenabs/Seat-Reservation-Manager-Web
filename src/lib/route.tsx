@@ -23,6 +23,7 @@ import RouteGuard from "@/components/RouteGuard";
 import HomePage from "@/pages/HomePage";
 import PackagesPage from "@/pages/PackagesPage";
 import PackageBookingPage from "@/pages/PackageBookingPage";
+import PrivateBookingPage from "@/pages/PrivateBookingPage";
 
 export const reservationRoutes: CustomRouteObject[] = [
     {
@@ -36,6 +37,10 @@ export const reservationRoutes: CustomRouteObject[] = [
     {
         path: ROUTES.PACKAGE_BOOKING,
         element: <PackageBookingPage />,
+    },
+    {
+        path: ROUTES.PRIVATE_VIP,
+        element: <PrivateBookingPage />,
     },
     {
         path: ROUTES.MEMBER,

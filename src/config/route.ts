@@ -19,4 +19,5 @@ export const ROUTES = {
     PAYMENT_OPTIONS: "/payment/options",
     PACKAGES: "/packages",
     PACKAGE_BOOKING: "/packages/book",
+    PRIVATE_VIP: "/vip/:token",
 }

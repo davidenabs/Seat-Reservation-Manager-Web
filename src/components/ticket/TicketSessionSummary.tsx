@@ -18,7 +18,7 @@ const TicketSessionSummary = ({ details }: TicketSessionSummaryProps) => {
         <div className="px-6 py-8 border rounded-xl">
             <h2 className="text-xl font-bold text-gray-800 mb-6">Session Summary</h2>
 
-            {details?.packageDetails && (
+            {(details?.packageDetails?.packageId || details?.packageDetails?.packageName) && (
                 <div className="bg-[#FFF6F3] border border-[#F1D9D2] rounded-lg p-3.5 mb-4">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-bold uppercase tracking-wider text-[#CF452B]">
