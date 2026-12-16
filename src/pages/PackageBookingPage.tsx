@@ -29,61 +29,8 @@ import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { BookingService } from "@/services/bookingService";
-import { HallService, type IEventPackage } from "@/services/hallService";
+import { HallService } from "@/services/hallService";
 import { ROUTES } from "@/config/route";
-
-const DEFAULT_PACKAGES: IEventPackage[] = [
-  {
-    id: "individual",
-    name: "Individual",
-    description: "Come celebrate with the Joy Tribe.",
-    priceNGN: 20000,
-    seatCount: 1,
-    allocationStrategy: "single",
-    features: [
-      "Breakfast",
-      "Festive gift pack",
-      "Photos with Morayo & special guests",
-      "Best seats in the house",
-    ],
-    buttonText: "Book for one",
-    isActive: true,
-  },
-  {
-    id: "couples",
-    name: "Couples",
-    tag: "BEST VALUE",
-    description: "Bring your plus-one and save ₦10,000.",
-    priceNGN: 30000,
-    seatCount: 2,
-    allocationStrategy: "adjacent_pair",
-    features: [
-      "Breakfast for two",
-      "Festive gift packs",
-      "Photos with Morayo & special guests",
-      "Best seats in the house, side by side",
-    ],
-    buttonText: "Book for two",
-    isActive: true,
-  },
-  {
-    id: "corporate",
-    name: "Corporate",
-    description: "Celebrate your team on national TV.",
-    priceNGN: 500000,
-    seatCount: 25,
-    allocationStrategy: "contiguous_block",
-    features: [
-      "Everything in Individual, for your whole team",
-      "Corporate shout-out during the show",
-      "On-air recognition of your staff",
-      "Team photos with Morayo",
-      "Priority seating",
-    ],
-    buttonText: "Book for your team",
-    isActive: true,
-  },
-];
 
 export default function PackageBookingPage() {
   const navigate = useNavigate();
@@ -110,7 +57,7 @@ export default function PackageBookingPage() {
     if (cfgPackages && cfgPackages.length > 0) {
       return cfgPackages.filter((p) => p.isActive !== false);
     }
-    return DEFAULT_PACKAGES;
+    return [];
   }, [hall]);
 
   const pkg = useMemo(() => {

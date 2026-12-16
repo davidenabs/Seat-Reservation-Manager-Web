@@ -45,63 +45,7 @@ export const SeasonalLanding: React.FC<SeasonalLandingProps> = ({
   const seasonalConfig = hall.seasonalConfig;
   const hasCustomHeroImage = Boolean(hall.seasonalConfig?.heroImageUrl || hall.featureImage);
 
-  // Fallback default packages matching the festive season tiers
-  const defaultPackages: IEventPackage[] = [
-    {
-      id: "individual",
-      name: "Individual",
-      description: "Come celebrate with the Joy Tribe.",
-      priceNGN: 20000,
-      seatCount: 1,
-      allocationStrategy: "single",
-      features: [
-        "Breakfast",
-        "Festive gift pack",
-        "Photos with Morayo & special guests",
-        "Best seats in the house",
-      ],
-      buttonText: "Book for one",
-      isActive: true,
-    },
-    {
-      id: "couples",
-      name: "Couples",
-      tag: "BEST VALUE",
-      description: "Bring your plus-one and save ₦10,000.",
-      priceNGN: 30000,
-      seatCount: 2,
-      allocationStrategy: "adjacent_pair",
-      features: [
-        "Breakfast for two",
-        "Festive gift packs",
-        "Photos with Morayo & special guests",
-        "Best seats in the house, side by side",
-      ],
-      buttonText: "Book for two",
-      isActive: true,
-    },
-    {
-      id: "corporate",
-      name: "Corporate",
-      description: "Celebrate your team on national TV.",
-      priceNGN: 500000,
-      seatCount: 25,
-      allocationStrategy: "contiguous_block",
-      features: [
-        "Everything in Individual, for your whole team",
-        "Corporate shout-out during the show",
-        "On-air recognition of your staff",
-        "Team photos with Morayo",
-        "Priority seating",
-      ],
-      buttonText: "Book for your team",
-      isActive: true,
-    },
-  ];
-
-  const packages = seasonalConfig?.packages && seasonalConfig.packages.length > 0
-    ? seasonalConfig.packages.filter((p) => p.isActive !== false)
-    : defaultPackages;
+  const packages = (seasonalConfig?.packages || []).filter((p) => p.isActive !== false);
 
   const handleBookPackage = (pkg: IEventPackage) => {
     const params = new URLSearchParams();
@@ -283,9 +227,27 @@ export const SeasonalLanding: React.FC<SeasonalLandingProps> = ({
           </div>
         </div>
 
-        {/* 3 Package Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
-          {packages.map((pkg) => {
+        {/* 3 Package Cards Grid or Empty State */}
+        {packages.length === 0 ? (
+          <div className="rounded-[24px] border border-gray-200 bg-gray-50/70 p-10 text-center">
+            <h3 className="text-xl font-['Fraunces',_serif] font-bold text-gray-900 mb-2">
+              No Festive Packages Available Yet
+            </h3>
+            <p className="text-sm text-gray-600 max-w-md mx-auto mb-6">
+              Packages for this seasonal event have not been configured or enabled yet. Please check back soon.
+            </p>
+            {onSwitchToStandard && (
+              <button
+                onClick={handleSwitchToStandard}
+                className="inline-flex items-center justify-center bg-[#E8593C] hover:bg-[#D44A2D] text-white font-medium text-sm px-6 py-2.5 rounded-full transition-colors"
+              >
+                View Standard Tour Schedule
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
+            {packages.map((pkg) => {
             const isCouples = pkg.id === "couples" || pkg.seatCount === 2;
             const isCorporate = pkg.id === "corporate" || pkg.seatCount >= 10;
 
@@ -394,7 +356,8 @@ export const SeasonalLanding: React.FC<SeasonalLandingProps> = ({
               </article>
             );
           })}
-        </div>
+          </div>
+        )}
 
         {/* Custom Requests / Questions Banner */}
         <div className="mt-14 bg-[#F9F9F8] border border-gray-200/80 rounded-[24px] p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
